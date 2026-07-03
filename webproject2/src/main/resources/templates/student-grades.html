@@ -1,0 +1,24 @@
+
+<div class="section-card">
+    <h3>Αναλυτικό Βαθμολόγιο</h3>
+    <table class="data-table">
+        <thead>
+        <tr>
+            <th>Μάθημα</th>
+            <th>Εξάμηνο</th>
+            <th>Βαθμός</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="g : ${gradesList}">
+            <td class="course-name" th:text="${g.course.name}">Όνομα Μαθήματος</td>
+            <td th:text="${g.course.semester} + 'ο'">1ο</td>
+            <td>
+          <span class="badge"
+                th:classappend="${g.grade >= 5} ? 'badge-blue' : 'badge-danger'"
+                th:text="${g.grade}">10</span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>

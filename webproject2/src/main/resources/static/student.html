@@ -1,0 +1,36 @@
+<div class="sidebar-nav">
+    <div class="nav-section">Βαθμολογίες</div>
+    <button class="nav-item active" data-panel="all-grades">
+        <span class="nav-icon">📊</span> Συνολική Βαθμολογία
+    </button>
+    <button class="nav-item" data-panel="semester-grades">
+        <span class="nav-icon">📅</span> Ανά Εξάμηνο
+    </button>
+    <button class="nav-item" data-panel="course-search">
+        <span class="nav-icon">🔍</span> Αναζήτηση ανά Μάθημα
+    </button>
+</div>
+
+<div id="panel-all-grades" class="panel active">
+    <h3>Όλοι οι Βαθμοί μου</h3>
+    <table>
+        <thead>
+        <tr><th>Μάθημα</th><th>Εξάμηνο</th><th>Βαθμός</th></tr>
+        </thead>
+        <tbody id="all-grades-body"></tbody>
+    </table>
+</div>
+
+<div id="panel-semester-grades" class="panel">
+    <h3>Βαθμοί ανά Εξάμηνο</h3>
+    <select id="semester-select">
+        <option value="1">1ο Εξάμηνο</option>
+        <option value="2">2ο Εξάμηνο</option>
+    </select>
+    <table>
+        <thead>
+        <tr><th>Μάθημα</th><th>Βαθμός</th></tr>
+        </thead>
+        <tbody id="semester-grades-body"></tbody>
+    </table>
+</div>

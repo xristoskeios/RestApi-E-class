@@ -1,0 +1,21 @@
+<html lang="el" xmlns:th="http://www.thymeleaf.org">
+<form action="/student/my-grades-per-semester" method="get" xmlns:th="http://www.w3.org/1999/xhtml"></form>
+
+    <select name="semester" class="field-select">
+        <option value="1" th:selected="${currentSemester == 1}">1ο Εξάμηνο</option>
+        <option value="2" th:selected="${currentSemester == 2}">2ο Εξάμηνο</option>
+    </select>
+    <button type="submit" class="btn-action">Φιλτράρισμα</button>
+<table class="data-table">
+    <thead>
+    <tr><th>Μάθημα</th><th>Βαθμός</th></tr>
+    </thead>
+    <tbody>
+    <tr th:each="g : ${gradesList}">
+        <td th:text="${g.course.name}">Μάθημα</td>
+        <td th:text="${g.grade}">8.5</td>
+    </tr>
+    </tbody>
+</table>
+</html>
+

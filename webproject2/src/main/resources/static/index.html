@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UniClass — Σύστημα Διαχείρισης</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="login-page">
+
+  <div class="login-banner">
+    <div class="banner-logo">
+      <div class="shield">🎓</div>
+      <h1>UniClass</h1>
+      <div class="subtitle">Ακαδημαϊκό Σύστημα</div>
+    </div>
+    <div class="banner-divider"></div>
+    <p class="banner-tagline">
+      Σύστημα διαχείρισης ακαδημαϊκών<br>
+      δραστηριοτήτων, μαθημάτων και βαθμολογιών.
+    </p>
+  </div>
+
+  <div class="login-form-wrap">
+    <div class="login-card">
+
+      <div class="mode-toggle" role="radiogroup" aria-label="Επιλογή ενέργειας">
+        <input type="radio" name="auth-mode" id="mode-login" value="login" checked hidden>
+        <label for="mode-login" class="mode-toggle-btn">Σύνδεση</label>
+
+        <input type="radio" name="auth-mode" id="mode-register" value="register" hidden>
+        <label for="mode-register" class="mode-toggle-btn">Εγγραφή</label>
+      </div>
+
+      <div id="login-panel">
+        <h2>Καλώς ορίσατε</h2>
+        <p class="welcome">Συνδεθείτε για πρόσβαση στο Σύστημα</p>
+
+        <div id="login-alert" class="alert hidden"></div>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label for="username">Όνομα Χρήστη</label>
+            <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Username"
+                    autocomplete="username"
+                    required
+            />
+          </div>
+          <div class="form-group">
+            <label for="password">Κωδικός Πρόσβασης</label>
+            <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="••••••••"
+                    autocomplete="current-password"
+                    required
+            />
+          </div>
+          <button type="submit" class="btn-primary" id="login-btn">Σύνδεση</button>
+        </form>
+      </div><div id="register-panel" class="hidden">
+      <h2>Δημιουργία Λογαριασμού</h2>
+      <p class="welcome">Επιλέξτε ιδιότητα και συμπληρώστε τα στοιχεία σας</p>
+
+      <div id="register-alert" class="alert hidden"></div>
+
+      <form id="register-form" novalidate>
+
+        <div class="form-group">
+          <label>Ιδιότητα</label>
+          <div class="role-toggle" role="radiogroup" aria-label="Επιλογή ιδιότητας">
+            <input type="radio" name="reg-role" id="role-student" value="student" checked hidden>
+            <label for="role-student" class="role-toggle-btn">Φοιτητής</label>
+
+            <input type="radio" name="reg-role" id="role-professor" value="professor" hidden>
+            <label for="role-professor" class="role-toggle-btn">Καθηγητής</label>
+
+            <input type="radio" name="reg-role" id="role-secretary" value="secretary" hidden>
+            <label for="role-secretary" class="role-toggle-btn">Γραμματεία</label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="reg-firstName">Όνομα</label>
+            <input type="text" id="reg-firstName" required />
+          </div>
+          <div class="form-group">
+            <label for="reg-lastName">Επώνυμο</label>
+            <input type="text" id="reg-lastName" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-username">Όνομα Χρήστη</label>
+          <input type="text" id="reg-username" autocomplete="username" required />
+        </div>
+
+        <div class="form-group">
+          <label for="reg-password">Κωδικός Πρόσβασης</label>
+          <input type="password" id="reg-password" placeholder="••••••••" autocomplete="new-password" required />
+        </div>
+
+        <div class="form-group">
+          <label for="reg-email">Email</label>
+          <input type="email" id="reg-email" placeholder="name@university.gr" autocomplete="email" required />
+        </div>
+
+        <div class="form-group">
+          <label for="reg-department">Τμήμα</label>
+          <input type="text" id="reg-department" placeholder="πχ. Πληροφορικής" required />
+        </div>
+
+        <div class="form-group" id="reg-am-group">
+          <label for="reg-am">Αριθμός Μητρώου (ΑΜ)</label>
+          <input type="number" id="reg-am" placeholder="πχ. 1234567" required />
+        </div>
+
+        <button type="submit" class="btn-primary" id="register-btn">Εγγραφή</button>
+      </form>
+    </div></div>
+  </div>
+
+</div><div id="dashboard-page" class="hidden">
+
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <span class="icon">🎓</span>
+        <div class="brand">
+          UniClass
+          <span>Πύλη</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-nav">
+
+      <div class="nav-section secretary-only">Κύριο Μενού</div>
+      <button class="nav-item active secretary-only" data-panel="dashboard">
+        <span class="nav-icon">🏠</span> Αρχική
+      </button>
+
+      <div class="nav-section secretary-only">Μαθήματα</div>
+      <button class="nav-item secretary-only" data-panel="courses">
+        <span class="nav-icon">📚</span> Σύνολο Μαθημάτων
+      </button>
+      <button class="nav-item secretary-only" data-panel="professors">
+        <span class="nav-icon">👨‍🏫</span> Μαθήματα &amp; Καθηγητές
+      </button>
+      <button class="nav-item secretary-only" data-panel="assign">
+        <span class="nav-icon">📋</span> Ανάθεση Μαθήματος
+      </button>
+
+      <div class="nav-section student-only hidden">Οι Βαθμολογίες μου</div>
+      <button class="nav-item student-only hidden" data-panel="student-grades">
+        <span class="nav-icon">📊</span> Συνολική Βαθμολογία
+      </button>
+      <button class="nav-item student-only hidden" data-panel="student-semester">
+        <span class="nav-icon">📅</span> Ανά Εξάμηνο
+      </button>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="user-badge">
+        <div class="user-avatar" id="user-avatar-letter">-</div>
+        <div class="user-info">
+          <div class="name" id="user-name-display">Χρήστης</div>
+          <div class="role">Ρόλος</div>
+        </div>
+        <button class="logout-btn" id="logout-btn" title="Αποσύνδεση">⏻</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="main-content">
+
+    <header class="topbar">
+      <div class="topbar-title">
+        <h2 id="topbar-title-text">Πίνακας Ελέγχου</h2>
+        <p id="topbar-sub-text">Καλώς ορίσατε</p>
+      </div>
+    </header>
+
+    <div class="page-body">
+
+      <div id="panel-dashboard" class="panel active">
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-icon navy">📚</div>
+            <div>
+              <div class="stat-num" id="stat-total">—</div>
+              <div class="stat-label">Σύνολο Μαθημάτων</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon gold">👨‍🏫</div>
+            <div>
+              <div class="stat-num" id="stat-assigned">—</div>
+              <div class="stat-label">Ανατεθειμένα σε Καθηγητή</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green">⭐</div>
+            <div>
+              <div class="stat-num" id="stat-required">—</div>
+              <div class="stat-label">Υποχρεωτικά Μαθήματα</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-card-header">
+            <div>
+              <h3>Πρόσφατα Μαθήματα</h3>
+              <p>Τα τελευταία καταχωρημένα μαθήματα</p>
+            </div>
+          </div>
+          <div class="section-card-body" style="padding:0">
+            <table class="data-table">
+              <thead>
+              <tr>
+                <th>Mάθημα</th>
+                <th>Βιβλίο</th>
+                <th>Τύπος</th>
+                <th>Βαθμός Επιτυχίας</th>
+              </tr>
+              </thead>
+              <tbody id="recent-courses-body">
+              <tr><td colspan="4"><div class="skeleton" style="margin:16px"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+
+      <div id="panel-courses" class="panel">
+        <div class="section-card">
+          <div class="section-card-header">
+            <div>
+              <h3>Μαθήματα Τμήματος</h3>
+              <p>Βρέθηκαν <strong id="count-courses">—</strong> μαθήματα</p>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center">
+              <input
+                      type="search"
+                      id="search-courses"
+                      class="field-input"
+                      placeholder="🔍 Αναζήτηση…"
+                      style="width:200px;padding:10px 14px"
+              />
+              <button class="btn-action" id="refresh-courses">↻ Ανανέωση</button>
+            </div>
+          </div>
+          <div style="padding:0">
+            <table class="data-table">
+              <thead>
+              <tr>
+                <th>#</th>
+                <th>Όνομα Μαθήματος</th>
+                <th>Βιβλίο</th>
+                <th>Τύπος</th>
+                <th>Βαθμός Επιτυχίας</th>
+              </tr>
+              </thead>
+              <tbody id="courses-body">
+              <tr><td colspan="5" style="padding:24px;color:var(--muted);text-align:center">Φόρτωση δεδομένων…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+
+      <div id="panel-professors" class="panel">
+        <div class="section-card">
+          <div class="section-card-header">
+            <div>
+              <h3>Μαθήματα &amp; Υπεύθυνοι Καθηγητές</h3>
+              <p>Ανάθεση ανά μάθημα</p>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center">
+              <input
+                      type="search"
+                      id="search-professors"
+                      class="field-input"
+                      placeholder="🔍 Αναζήτηση…"
+                      style="width:200px;padding:10px 14px"
+              />
+              <button class="btn-action" id="refresh-professors">↻ Ανανέωση</button>
+            </div>
+          </div>
+          <div style="padding:0">
+            <table class="data-table">
+              <thead>
+              <tr>
+                <th>Μάθημα</th>
+                <th>Βιβλίο</th>
+                <th>Τύπος</th>
+                <th>Βαθμός Επιτυχίας</th>
+                <th>Καθηγητής</th>
+                <th>Τμήμα</th>
+              </tr>
+              </thead>
+              <tbody id="professors-body">
+              <tr><td colspan="6" style="padding:24px;color:var(--muted);text-align:center">Φόρτωση δεδομένων…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+
+      <div id="panel-assign" class="panel">
+        <div class="section-card" style="max-width:700px">
+          <div class="section-card-header">
+            <div>
+              <h3>Ανάθεση Μαθήματος σε Καθηγητή</h3>
+              <p>Επιλέξτε καθηγητή και μάθημα για ανάθεση</p>
+            </div>
+          </div>
+          <div class="section-card-body">
+            <form id="assign-form" novalidate>
+              <div class="assign-form">
+                <div>
+                  <label class="field-label" for="assign-prof-username">Username Καθηγητή</label>
+                  <input
+                          type="text"
+                          id="assign-prof-username"
+                          class="field-input"
+                          placeholder="πχ. prof_papageorgiou"
+                          required
+                  />
+                </div>
+                <div>
+                  <label class="field-label" for="assign-course-select">Μάθημα</label>
+                  <select id="assign-course-select" class="field-select" required>
+                    <option value="">— Επιλέξτε μάθημα —</option>
+                  </select>
+                </div>
+                <div>
+                  <button type="submit" class="btn-action gold" id="assign-btn">Ανάθεση</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+
+      <div id="panel-student-grades" class="panel">
+        <div class="section-card">
+          <div class="section-card-header">
+            <div>
+              <h3>Αναλυτική Βαθμολογία</h3>
+              <p>Όλα τα μαθήματα στα οποία έχετε εξεταστεί</p>
+            </div>
+          </div>
+          <div style="padding:0">
+            <table class="data-table">
+              <thead>
+              <tr>
+                <th>Μάθημα</th>
+                <th>Εξάμηνο</th>
+                <th>Βαθμός</th>
+              </tr>
+              </thead>
+              <tbody id="student-grades-body">
+              <tr><td colspan="3" style="padding:24px;text-align:center">Φόρτωση βαθμολογίας…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-student-semester" class="panel">
+        <div class="section-card">
+          <div class="section-card-header">
+            <div>
+              <h3>Βαθμολογία ανά Εξάμηνο</h3>
+              <p>Επιλέξτε ακαδημαϊκό εξάμηνο</p>
+            </div>
+            <div>
+              <select id="student-semester-select" class="field-select" style="width:160px; padding:8px;">
+                <option value="1">1ο Εξάμηνο</option>
+                <option value="2">2ο Εξάμηνο</option>
+                <option value="3">3ο Εξάμηνο</option>
+                <option value="4">4ο Εξάμηνο</option>
+                <option value="5">5ο Εξάμηνο</option>
+                <option value="6">6ο Εξάμηνο</option>
+                <option value="7">7ο Εξάμηνο</option>
+                <option value="8">8ο Εξάμηνο</option>
+              </select>
+            </div>
+          </div>
+          <div style="padding:0">
+            <table class="data-table">
+              <thead>
+              <tr>
+                <th>Μάθημα</th>
+                <th>Βαθμός</th>
+              </tr>
+              </thead>
+              <tbody id="student-semester-body">
+              <tr><td colspan="2" style="padding:24px;text-align:center">Επιλέξτε εξάμηνο από τη λίστα...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div></div></div><div id="toast-container"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
